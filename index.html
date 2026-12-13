@@ -170,6 +170,16 @@ nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:cent
 .tracks li::before{content:counter(t,decimal-leading-zero);font:700 .9rem var(--s);color:var(--rust);width:1.8em}
 .tracks li:hover{color:var(--ember);padding-left:10px}
 .tracks small{margin-left:auto;font:500 .85rem var(--s);color:var(--mute)}
+.tracks li{cursor:pointer}
+.tracks .tn{flex:1;min-width:0}
+.tracks .r{margin-left:auto;display:flex;align-items:baseline;gap:14px}
+.tracks .r small{margin-left:0}
+.tracks .sp{font:600 .8rem var(--s);color:var(--mute);text-decoration:none;border-bottom:1px solid transparent;white-space:nowrap;transition:color .25s,border-color .25s}
+.tracks .sp:hover,.tracks .sp:focus-visible{color:var(--ember);border-color:var(--ember)}
+.tracks li.on{color:var(--ember)}
+.tracks li.on::before{content:"\25B6";font-size:.7rem}
+.tracks li:focus-visible{outline:2px solid var(--ember);outline-offset:4px}
+.player .alt button{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 .player{margin-top:clamp(56px,8vw,100px);padding:clamp(14px,2vw,22px);border:1px solid var(--line);border-radius:18px;background:linear-gradient(140deg,rgba(200,72,31,.18),rgba(0,0,0,0) 45%),#0b0807}
 .player iframe{display:block;width:100%;height:352px;border:0;border-radius:12px;background:#121212}
 .alt{font:400 .95rem var(--s);color:var(--mute);margin:14px 2px 0}
@@ -397,11 +407,12 @@ footer{margin-top:clamp(80px,10vw,130px);border-top:1px solid var(--line);paddin
       </div>
       <div class="rv">
         <p class="big"><span class="count" data-to="50">50</span>K+<small>streams on Spotify. The concept EP is out now.</small></p>
-        <ol class="tracks"><li>Burning <small>single</small></li><li>Recovery</li><li>To Be Born Him</li><li>Siren</li><li>Just Another Bum</li><li>Fall Back</li><li>One Leg</li><li>Cardinal</li></ol>
+        <ol class="tracks"><li tabindex="0" role="button" data-t="6GuMKq126eS7Tdkx6HgYhJ" aria-label="Play Burning"><span class="tn">Burning</span><span class="r"><small>single</small><a class="sp" href="https://open.spotify.com/track/6GuMKq126eS7Tdkx6HgYhJ" target="_blank" rel="noopener" aria-label="Open Burning on Spotify">Spotify ↗</a></span></li><li tabindex="0" role="button" data-t="1bBsLxzbJeVNldq6UjOSYl" aria-label="Play Recovery"><span class="tn">Recovery</span><span class="r"><a class="sp" href="https://open.spotify.com/track/1bBsLxzbJeVNldq6UjOSYl" target="_blank" rel="noopener" aria-label="Open Recovery on Spotify">Spotify ↗</a></span></li><li tabindex="0" role="button" data-t="7gJFs2Owb1UoS8lsX9kdrg" aria-label="Play To Be Born Him"><span class="tn">To Be Born Him</span><span class="r"><a class="sp" href="https://open.spotify.com/track/7gJFs2Owb1UoS8lsX9kdrg" target="_blank" rel="noopener" aria-label="Open To Be Born Him on Spotify">Spotify ↗</a></span></li><li tabindex="0" role="button" data-t="1sUdKfN346XPv8HP7UJ5g1" aria-label="Play Siren"><span class="tn">Siren</span><span class="r"><a class="sp" href="https://open.spotify.com/track/1sUdKfN346XPv8HP7UJ5g1" target="_blank" rel="noopener" aria-label="Open Siren on Spotify">Spotify ↗</a></span></li><li tabindex="0" role="button" data-t="6bIhatk63vogj67He5EYq1" aria-label="Play Just Another Bum"><span class="tn">Just Another Bum</span><span class="r"><a class="sp" href="https://open.spotify.com/track/6bIhatk63vogj67He5EYq1" target="_blank" rel="noopener" aria-label="Open Just Another Bum on Spotify">Spotify ↗</a></span></li><li tabindex="0" role="button" data-t="02bXTItC3JXl6Vawn2tvvw" aria-label="Play Fall Back"><span class="tn">Fall Back</span><span class="r"><a class="sp" href="https://open.spotify.com/track/02bXTItC3JXl6Vawn2tvvw" target="_blank" rel="noopener" aria-label="Open Fall Back on Spotify">Spotify ↗</a></span></li><li tabindex="0" role="button" data-t="1LtHMXFjdqq5mFrlhsTLv9" aria-label="Play One Leg"><span class="tn">One Leg</span><span class="r"><a class="sp" href="https://open.spotify.com/track/1LtHMXFjdqq5mFrlhsTLv9" target="_blank" rel="noopener" aria-label="Open One Leg on Spotify">Spotify ↗</a></span></li><li tabindex="0" role="button" data-t="1PexPmzNjs5FPEZdOuOMEX" aria-label="Play Cardinal"><span class="tn">Cardinal</span><span class="r"><a class="sp" href="https://open.spotify.com/track/1PexPmzNjs5FPEZdOuOMEX" target="_blank" rel="noopener" aria-label="Open Cardinal on Spotify">Spotify ↗</a></span></li></ol>
       </div>
     </div>
     <div class="player rv" id="listen">
-      <iframe title="Foxbrier Lane (Original Concept EP) on Spotify" src="https://open.spotify.com/embed/album/3kIKLIqTgMKvkIxBtNTa9O?theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      <div id="spEmbed"><iframe title="Foxbrier Lane (Original Concept EP) on Spotify" src="https://open.spotify.com/embed/album/3kIKLIqTgMKvkIxBtNTa9O?theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+      <p class="alt" id="spAlt" hidden><button type="button" id="spAll">Show the full EP</button></p>
       <p class="alt">Also on <a href="https://distrokid.com/hyperfollow/foxbrierlaneconceptepcast/foxbrier-lane-original-concept-ep" target="_blank" rel="noopener">Apple Music, Deezer, iHeartRadio and more</a></p>
     </div>
     <div class="cast rv">
@@ -586,5 +597,31 @@ footer{margin-top:clamp(80px,10vw,130px);border-top:1px solid var(--line);paddin
 }
 </script>
 
+<script>
+(function(){
+  var ALBUM='spotify:album:3kIKLIqTgMKvkIxBtNTa9O',ctl=null,pending=null,rows=[].slice.call(document.querySelectorAll('.tracks li')),alt=document.getElementById('spAlt');
+  function mark(li){rows.forEach(function(r){r.classList.toggle('on',r===li)});alt.hidden=!li}
+  window.onSpotifyIframeApiReady=function(api){
+    var el=document.getElementById('spEmbed');if(!el)return;
+    api.createController(el,{uri:ALBUM,width:'100%',height:352,theme:0},function(c){ctl=c;if(pending){var p=pending;pending=null;play(p)}});
+  };
+  var sc=document.createElement('script');sc.src='https://open.spotify.com/embed/iframe-api/v1';sc.async=true;document.head.appendChild(sc);
+  function play(li){
+    var id=li.getAttribute('data-t');
+    if(!ctl){pending=li;return}
+    ctl.loadUri('spotify:track:'+id);ctl.play();mark(li);
+  }
+  function go(li){
+    if(!ctl){window.open('https://open.spotify.com/track/'+li.getAttribute('data-t'),'_blank','noopener');return}
+    play(li);
+    var p=document.getElementById('listen');if(p)p.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  rows.forEach(function(li){
+    li.addEventListener('click',function(e){if(e.target.closest('.sp'))return;go(li)});
+    li.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!e.target.closest('.sp')){e.preventDefault();go(li)}});
+  });
+  document.getElementById('spAll').addEventListener('click',function(){if(ctl){ctl.loadUri(ALBUM);mark(null)}});
+})();
+</script>
 </body>
 </html>
