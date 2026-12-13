@@ -180,8 +180,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:cent
 .tracks li.on::before{content:"\25B6";font-size:.7rem}
 .tracks li:focus-visible{outline:2px solid var(--ember);outline-offset:4px}
 .player .alt button{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
-.np{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:60;display:flex;align-items:center;gap:6px;width:min(92vw,460px);padding:8px 10px;border:1px solid rgba(200,72,31,.55);border-radius:999px;background:rgba(11,8,7,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 40px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.np.show{transform:translate(-50%,0)}
+.np{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,140%);opacity:0;visibility:hidden;pointer-events:none;z-index:60;display:flex;align-items:center;gap:6px;width:min(92vw,460px);padding:8px 10px;border:1px solid rgba(200,72,31,.55);border-radius:999px;background:rgba(11,8,7,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 40px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility 0s .45s}
+.np.show{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility 0s}
+.np .nt a{display:block;font:700 .95rem var(--s);color:#fff;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid transparent;width:max-content;max-width:100%}
+.np .nt a:hover,.np .nt a:focus-visible{color:var(--ember);border-color:var(--ember)}
 .np .nt{flex:1;min-width:0;padding:0 10px;line-height:1.25}
 .np .nt b{display:block;font:700 .95rem var(--s);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .np .nt span{font:500 .72rem var(--s);letter-spacing:.14em;text-transform:uppercase;color:var(--ember)}
@@ -608,7 +610,7 @@ footer{margin-top:clamp(80px,10vw,130px);border-top:1px solid var(--line);paddin
 
 <div class="np" id="np" role="region" aria-label="Now playing">
   <button type="button" id="npPrev" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
-  <div class="nt"><span>Now playing</span><b id="npTitle">Foxbrier Lane</b></div>
+  <div class="nt"><span>Now playing</span><a id="npTitle" href="https://open.spotify.com/album/3kIKLIqTgMKvkIxBtNTa9O" target="_blank" rel="noopener" aria-label="Open this song on Spotify">Foxbrier Lane</a></div>
   <button type="button" id="npPlay" aria-label="Play or pause"><svg viewBox="0 0 24 24" id="npIcon"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
   <button type="button" id="npNext" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7L4 19z"/></svg></button>
   <button type="button" id="npClose" aria-label="Hide player bar" style="width:34px;height:34px;opacity:.7"><svg viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M5.7 4.3 12 10.6l6.3-6.3 1.4 1.4-6.3 6.3 6.3 6.3-1.4 1.4-6.3-6.3-6.3 6.3-1.4-1.4 6.3-6.3-6.3-6.3z"/></svg></button>
@@ -623,7 +625,7 @@ footer{margin-top:clamp(80px,10vw,130px);border-top:1px solid var(--line);paddin
   function mark(i){
     cur=i;rows.forEach(function(r,k){r.classList.toggle('on',k===i)});
     alt.hidden=i<0;
-    if(i>=0){npT.textContent=rows[i].querySelector('.tn').textContent;np.classList.add('show');icon(true)}
+    if(i>=0){npT.textContent=rows[i].querySelector('.tn').textContent;npT.href='https://open.spotify.com/track/'+rows[i].getAttribute('data-t');np.classList.add('show');icon(true)}
     else{np.classList.remove('show')}
   }
   window.onSpotifyIframeApiReady=function(api){
@@ -664,7 +666,7 @@ footer{margin-top:clamp(80px,10vw,130px);border-top:1px solid var(--line);paddin
   document.getElementById('npPlay').addEventListener('click',function(){want=false;if(ctl)ctl.togglePlay()});
   document.getElementById('spAll').addEventListener('click',function(){want=false;if(ctl){ctl.pause();ctl.loadUri(ALBUM)}mark(-1)});
   var pl=document.getElementById('listen');
-  if(pl&&'IntersectionObserver' in window){new IntersectionObserver(function(en){np.style.opacity=en[0].isIntersecting?'0':'';np.style.pointerEvents=en[0].isIntersecting?'none':''},{threshold:.5}).observe(pl)}
+  if(pl&&'IntersectionObserver' in window){new IntersectionObserver(function(en){np.style.display=en[0].isIntersecting?'none':''},{threshold:.5}).observe(pl)}
 })();
 </script>
 </body>
