@@ -611,6 +611,7 @@ footer{margin-top:clamp(80px,10vw,130px);border-top:1px solid var(--line);paddin
   <div class="nt"><span>Now playing</span><b id="npTitle">Foxbrier Lane</b></div>
   <button type="button" id="npPlay" aria-label="Play or pause"><svg viewBox="0 0 24 24" id="npIcon"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
   <button type="button" id="npNext" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7L4 19z"/></svg></button>
+  <button type="button" id="npClose" aria-label="Hide player bar" style="width:34px;height:34px;opacity:.7"><svg viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M5.7 4.3 12 10.6l6.3-6.3 1.4 1.4-6.3 6.3 6.3 6.3-1.4 1.4-6.3-6.3-6.3 6.3-1.4-1.4 6.3-6.3-6.3-6.3z"/></svg></button>
 </div>
 <script>
 (function(){
@@ -654,6 +655,7 @@ footer{margin-top:clamp(80px,10vw,130px);border-top:1px solid var(--line);paddin
     li.addEventListener('click',function(e){if(e.target.closest('.sp'))return;go(i)});
     li.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!e.target.closest('.sp')){e.preventDefault();go(i)}});
   });
+  document.getElementById('npClose').addEventListener('click',function(){np.classList.remove('show')});
   document.getElementById('npNext').addEventListener('click',function(){step(1)});
   document.getElementById('npPrev').addEventListener('click',function(){step(-1)});
   document.getElementById('npPlay').addEventListener('click',function(){if(ctl)ctl.togglePlay()});
