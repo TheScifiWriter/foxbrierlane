@@ -6,6 +6,16 @@
 <title>Foxbrier Lane | A New Musical</title>
 <meta name="description" content="Foxbrier Lane is a raw, emotional new folk/rock musical based on the true story of a Baltimore family's fight against addiction. Listen to the concept album, watch performances, and get in touch.">
 
+<script>
+(function(){
+  try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}
+  function top(){if(!location.hash)window.scrollTo({top:0,left:0,behavior:'instant'})}
+  top();
+  addEventListener('DOMContentLoaded',top);
+  addEventListener('load',function(){top();setTimeout(top,80);setTimeout(top,400)});
+  addEventListener('pageshow',function(e){if(e.persisted)top()});
+})();
+</script>
 <link rel="canonical" href="https://foxbrierlane.com/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#000000">
@@ -104,15 +114,15 @@ nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:cent
 @keyframes rise{0%{transform:translate(0,0);opacity:0}12%{opacity:.95}100%{transform:translate(var(--x),-108vh);opacity:0}}
 .stage{display:grid;place-items:center;padding:120px var(--gut) 40px;text-align:center}
 .stage h1{width:min(1060px,100%);margin:0 auto}
-.stage h1 img{width:100%;height:auto;filter:drop-shadow(0 0 60px rgba(200,72,31,.35));animation:ignite 1.8s cubic-bezier(.2,.7,.2,1) both}
+.stage h1 img{width:100%;height:auto;filter:drop-shadow(0 0 60px rgba(200,72,31,.35));animation:ignite 2.2s cubic-bezier(.2,.7,.2,1) both}
 @keyframes ignite{0%{opacity:0;filter:blur(18px) brightness(.3);transform:scale(.96)}55%{opacity:1;filter:blur(0) brightness(1.25) drop-shadow(0 0 90px rgba(232,102,58,.7))}100%{filter:drop-shadow(0 0 60px rgba(200,72,31,.35));transform:none}}
 .logline{margin:clamp(18px,3vw,34px) auto 0;max-width:min(980px,94vw);filter:drop-shadow(0 6px 30px rgba(0,0,0,.9))}
-.logline em{display:block;font:700 clamp(1.15rem,2.6vw,1.75rem)/1.25 var(--s);font-style:normal;color:var(--ember);letter-spacing:.005em;margin-bottom:clamp(6px,1vw,10px);opacity:0;animation:fadeup .8s 1s ease both}
-.logline strong{display:block;font:800 clamp(1.8rem,4.4vw,3.3rem)/1.08 var(--d);letter-spacing:-.015em;color:#fff;text-wrap:balance;opacity:0;animation:fadeup .9s 1.3s ease both}
+.logline em{display:block;font:700 clamp(1.15rem,2.6vw,1.75rem)/1.25 var(--s);font-style:normal;color:var(--ember);letter-spacing:.005em;margin-bottom:clamp(6px,1vw,10px);opacity:0;animation:fadeup .9s 1.25s ease both}
+.logline strong{display:block;font:800 clamp(1.8rem,4.4vw,3.3rem)/1.08 var(--d);letter-spacing:-.015em;color:#fff;text-wrap:balance;opacity:0;animation:fadeup 1s 1.6s ease both}
 @keyframes fadeup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:clamp(28px,4.5vw,46px);opacity:0;animation:fadeup .9s 1.65s ease both}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:clamp(28px,4.5vw,46px);opacity:0;animation:fadeup 1s 2s ease both}
 .ctas .pill{padding:15px 30px;font-size:1.05rem}
-.bill{border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:22px var(--gut) calc(22px + env(safe-area-inset-bottom,0px));font:400 .92rem/1.45 var(--s);color:var(--mute);opacity:0;animation:fadeup .9s 1.65s ease both;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.bill{border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:22px var(--gut) calc(22px + env(safe-area-inset-bottom,0px));font:400 .92rem/1.45 var(--s);color:var(--mute);opacity:0;animation:fadeup 1s 2s ease both;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .bill div{padding:0 18px;border-left:1px solid var(--line)}
 .bill div:first-child{border-left:0;padding-left:0}
 .bill b{display:block;font-weight:600;color:var(--bone);font-size:1.08rem;letter-spacing:.01em}
