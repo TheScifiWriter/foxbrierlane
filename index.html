@@ -180,6 +180,15 @@ nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:cent
 .tracks li.on::before{content:"\25B6";font-size:.7rem}
 .tracks li:focus-visible{outline:2px solid var(--ember);outline-offset:4px}
 .player .alt button{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+.np{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:60;display:flex;align-items:center;gap:6px;width:min(92vw,460px);padding:8px 10px;border:1px solid rgba(200,72,31,.55);border-radius:999px;background:rgba(11,8,7,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 40px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.np.show{transform:translate(-50%,0)}
+.np .nt{flex:1;min-width:0;padding:0 10px;line-height:1.25}
+.np .nt b{display:block;font:700 .95rem var(--s);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np .nt span{font:500 .72rem var(--s);letter-spacing:.14em;text-transform:uppercase;color:var(--ember)}
+.np button{flex:none;width:42px;height:42px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:1rem;cursor:pointer;display:grid;place-items:center}
+.np button:hover,.np button:focus-visible{background:rgba(255,255,255,.1)}
+.np #npPlay{background:var(--rust);width:46px;height:46px}
+.np svg{width:18px;height:18px;fill:currentColor}
 .player{margin-top:clamp(56px,8vw,100px);padding:clamp(14px,2vw,22px);border:1px solid var(--line);border-radius:18px;background:linear-gradient(140deg,rgba(200,72,31,.18),rgba(0,0,0,0) 45%),#0b0807}
 .player iframe{display:block;width:100%;height:352px;border:0;border-radius:12px;background:#121212}
 .alt{font:400 .95rem var(--s);color:var(--mute);margin:14px 2px 0}
@@ -597,30 +606,60 @@ footer{margin-top:clamp(80px,10vw,130px);border-top:1px solid var(--line);paddin
 }
 </script>
 
+<div class="np" id="np" role="region" aria-label="Now playing">
+  <button type="button" id="npPrev" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+  <div class="nt"><span>Now playing</span><b id="npTitle">Foxbrier Lane</b></div>
+  <button type="button" id="npPlay" aria-label="Play or pause"><svg viewBox="0 0 24 24" id="npIcon"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+  <button type="button" id="npNext" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7L4 19z"/></svg></button>
+</div>
 <script>
 (function(){
-  var ALBUM='spotify:album:3kIKLIqTgMKvkIxBtNTa9O',ctl=null,pending=null,rows=[].slice.call(document.querySelectorAll('.tracks li')),alt=document.getElementById('spAlt');
-  function mark(li){rows.forEach(function(r){r.classList.toggle('on',r===li)});alt.hidden=!li}
+  var ALBUM='spotify:album:3kIKLIqTgMKvkIxBtNTa9O',ctl=null,pending=null,cur=-1,adv=-1,
+      rows=[].slice.call(document.querySelectorAll('.tracks li')),alt=document.getElementById('spAlt'),
+      np=document.getElementById('np'),npT=document.getElementById('npTitle'),npI=document.getElementById('npIcon'),
+      PAUSE='M6 5h4v14H6zM14 5h4v14h-4z',PLAY='M7 5v14l12-7z';
+  function icon(paused){npI.innerHTML='<path d="'+(paused?PLAY:PAUSE)+'"/>'}
+  function mark(i){
+    cur=i;rows.forEach(function(r,k){r.classList.toggle('on',k===i)});
+    alt.hidden=i<0;
+    if(i>=0){npT.textContent=rows[i].querySelector('.tn').textContent;np.classList.add('show');icon(false)}
+    else{np.classList.remove('show')}
+  }
   window.onSpotifyIframeApiReady=function(api){
     var el=document.getElementById('spEmbed');if(!el)return;
-    api.createController(el,{uri:ALBUM,width:'100%',height:352,theme:0},function(c){ctl=c;if(pending){var p=pending;pending=null;play(p)}});
+    api.createController(el,{uri:ALBUM,width:'100%',height:352,theme:0},function(c){
+      ctl=c;
+      c.addListener('playback_update',function(e){
+        var d=e.data;if(!d||cur<0)return;
+        icon(d.isPaused);
+        if(!d.isPaused&&d.duration>0&&d.position>=d.duration-600&&adv!==cur){adv=cur;step(1)}
+      });
+      if(pending!==null){var p=pending;pending=null;play(p)}
+    });
   };
   var sc=document.createElement('script');sc.src='https://open.spotify.com/embed/iframe-api/v1';sc.async=true;document.head.appendChild(sc);
-  function play(li){
-    var id=li.getAttribute('data-t');
-    if(!ctl){pending=li;return}
-    ctl.loadUri('spotify:track:'+id);ctl.play();mark(li);
+  function play(i){
+    if(!ctl){pending=i;return}
+    ctl.loadUri('spotify:track:'+rows[i].getAttribute('data-t'));ctl.play();mark(i);
   }
-  function go(li){
-    if(!ctl){window.open('https://open.spotify.com/track/'+li.getAttribute('data-t'),'_blank','noopener');return}
-    play(li);
-    var p=document.getElementById('listen');if(p)p.scrollIntoView({behavior:'smooth',block:'center'});
+  function step(n){
+    var i=cur+n;if(i<0)i=rows.length-1;if(i>=rows.length)i=0;
+    play(i);
   }
-  rows.forEach(function(li){
-    li.addEventListener('click',function(e){if(e.target.closest('.sp'))return;go(li)});
-    li.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!e.target.closest('.sp')){e.preventDefault();go(li)}});
+  function go(i){
+    if(!ctl){window.open('https://open.spotify.com/track/'+rows[i].getAttribute('data-t'),'_blank','noopener');return}
+    play(i);
+  }
+  rows.forEach(function(li,i){
+    li.addEventListener('click',function(e){if(e.target.closest('.sp'))return;go(i)});
+    li.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!e.target.closest('.sp')){e.preventDefault();go(i)}});
   });
-  document.getElementById('spAll').addEventListener('click',function(){if(ctl){ctl.loadUri(ALBUM);mark(null)}});
+  document.getElementById('npNext').addEventListener('click',function(){step(1)});
+  document.getElementById('npPrev').addEventListener('click',function(){step(-1)});
+  document.getElementById('npPlay').addEventListener('click',function(){if(ctl)ctl.togglePlay()});
+  document.getElementById('spAll').addEventListener('click',function(){if(ctl){ctl.loadUri(ALBUM);mark(-1)}});
+  var pl=document.getElementById('listen');
+  if(pl&&'IntersectionObserver' in window){new IntersectionObserver(function(en){np.style.opacity=en[0].isIntersecting?'0':'';np.style.pointerEvents=en[0].isIntersecting?'none':''},{threshold:.5}).observe(pl)}
 })();
 </script>
 </body>
