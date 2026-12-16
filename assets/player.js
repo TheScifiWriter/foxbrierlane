@@ -1,6 +1,6 @@
 (function(){
   var ALBUM='spotify:album:3kIKLIqTgMKvkIxBtNTa9O',ctl=null,pending=null,cur=-1,adv=-1,want=false,tries=0,
-      rows=[].slice.call(document.querySelectorAll('.tracks li')),alt=document.getElementById('spAlt'),
+      rows=[].slice.call(document.querySelectorAll('.single[data-t], .tracks li')),alt=document.getElementById('spAlt'),
       np=document.getElementById('np'),npT=document.getElementById('npTitle'),npI=document.getElementById('npIcon'),
       PAUSE='M6 5h4v14H6zM14 5h4v14h-4z',PLAY='M7 5v14l12-7z';
   function icon(paused){npI.innerHTML='<path d="'+(paused?PLAY:PAUSE)+'"/>'}
