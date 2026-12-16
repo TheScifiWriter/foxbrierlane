@@ -1,5 +1,5 @@
 (function(){
-  var ALBUM='spotify:album:3kIKLIqTgMKvkIxBtNTa9O',ctl=null,pending=null,cur=-1,adv=-1,want=false,tries=0,
+  var slow=null,ALBUM='spotify:album:3kIKLIqTgMKvkIxBtNTa9O',ctl=null,pending=null,cur=-1,adv=-1,want=false,tries=0,
       rows=[].slice.call(document.querySelectorAll('.single[data-t], .tracks li')),alt=document.getElementById('spAlt'),
       np=document.getElementById('np'),npT=document.getElementById('npTitle'),npI=document.getElementById('npIcon'),
       PAUSE='M6 5h4v14H6zM14 5h4v14h-4z',PLAY='M7 5v14l12-7z';
@@ -27,7 +27,7 @@
   };
   var sc=document.createElement('script');sc.src='https://open.spotify.com/embed/iframe-api/v1';sc.async=true;document.head.appendChild(sc);
   function play(i){
-    if(!ctl){pending=i;return}
+    if(!ctl){pending=i;mark(i);if(!slow)slow=setTimeout(function(){if(!ctl&&cur>=0){npT.textContent=rows[cur].querySelector('.tn').textContent+' · open in Spotify ↗'}},8000);return}
     want=true;tries=0;adv=-1;ctl.loadUri('spotify:track:'+rows[i].getAttribute('data-t'));ctl.play();mark(i);
   }
   function step(n){
@@ -35,7 +35,6 @@
     play(i);
   }
   function go(i){
-    if(!ctl){window.open('https://open.spotify.com/track/'+rows[i].getAttribute('data-t'),'_blank','noopener');return}
     play(i);
   }
   rows.forEach(function(li,i){
